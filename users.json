@@ -1,0 +1,11 @@
+import fs from "fs";
+
+function saveUserData(user) {
+  let users = [];
+  if (fs.existsSync("users.json")) {
+    const raw = fs.readFileSync("users.json");
+    users = JSON.parse(raw);
+  }
+  users.push(user);
+  fs.writeFileSync("users.json", JSON.stringify(users, null, 2));
+}
